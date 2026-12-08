@@ -52,7 +52,7 @@ export default async function NewsPage({ params }: Props) {
         <h1 className="mt-3 text-3xl font-bold text-blue-900">{news.title}</h1>
         <p className="mt-4 whitespace-pre-line leading-relaxed text-gray-700">{news.summary}</p>
         <Link href="/" className="mt-8 inline-block text-sm font-bold text-blue-900 hover:underline">
-          ← Back to St. Mary Catholic Church
+          ← Back to Homepage
         </Link>
       </article>
     </main>

@@ -73,7 +73,7 @@ export default function AutomaticReading() {
 
   if (loading) {
     return (
-      <div className="card-premium p-6 md:p-8 flex flex-col h-full animate-pulse">
+      <div className="relative rounded-lg border border-gold-500 bg-[#fdf9ee] shadow-2xl outline outline-1 outline-offset-4 outline-gold-500/60 p-6 md:p-8 flex flex-col h-full animate-pulse">
         <div className="h-6 w-1/3 bg-gray-200 rounded mb-4"></div>
         <div className="h-4 w-1/2 bg-gray-200 rounded mb-2"></div>
         <div className="h-4 w-full bg-gray-200 rounded mb-2"></div>
@@ -84,7 +84,7 @@ export default function AutomaticReading() {
 
   if (error || !reading) {
     return (
-      <div className="card-premium p-6 md:p-8 flex flex-col justify-center items-center h-full text-center">
+      <div className="relative rounded-lg border border-gold-500 bg-[#fdf9ee] shadow-2xl outline outline-1 outline-offset-4 outline-gold-500/60 p-6 md:p-8 flex flex-col justify-center items-center h-full text-center">
         <BookOpen className="w-10 h-10 text-gray-300 mb-3" />
         <p className="text-gray-500 text-sm">
           Readings temporarily unavailable. Please check back later.
@@ -94,7 +94,9 @@ export default function AutomaticReading() {
   }
 
   return (
-    <div className="card-premium p-6 md:p-8 flex flex-col h-full overflow-hidden">
+    <div className="relative rounded-lg border border-gold-500 bg-[#fdf9ee] shadow-2xl outline outline-1 outline-offset-4 outline-gold-500/60 p-6 md:p-8 flex flex-col h-full overflow-hidden">
+      <span aria-hidden="true" className="absolute -top-1 right-8 h-16 w-7 bg-red-800 [clip-path:polygon(0_0,100%_0,100%_100%,50%_78%,0_100%)]" />
+
       {/* Header */}
       <div className="flex items-center gap-2 text-blue-900 mb-4">
         <BookOpen className="w-5 h-5 text-gold-500" />
@@ -112,7 +114,7 @@ export default function AutomaticReading() {
       </span>
 
       {/* Scrollable Readings Container */}
-      <div className="flex-1 overflow-y-auto pr-2 space-y-8 max-h-[400px]">
+      <div className="flex-1 overflow-y-auto pr-2 space-y-8 max-h-[22rem]">
         
         {/* First Reading */}
         <div>
@@ -122,7 +124,7 @@ export default function AutomaticReading() {
           {reading.firstReadingTitle && (
              <p className="text-xs text-gray-500 italic mb-2">{reading.firstReadingTitle}</p>
           )}
-          <p className="text-gray-700 text-sm leading-relaxed whitespace-pre-line">
+          <p className="text-gray-700 text-sm leading-relaxed whitespace-pre-line first-letter:float-left first-letter:mr-2 first-letter:text-5xl first-letter:font-bold first-letter:leading-none first-letter:text-red-800">
             {reading.firstReadingText}
           </p>
         </div>

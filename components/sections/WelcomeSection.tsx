@@ -1,86 +1,54 @@
-// ──────────────────────────────────────────────
-// WelcomeSection — Mission statement and circular
-// image introducing the church's purpose.
-// ──────────────────────────────────────────────
-// components/sections/WelcomeSection.tsx
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { fadeInUp } from "@/lib/animations";
+import Link from "next/link";
+
+const pillars = [
+  { title: "Know", text: "Grow in faith through catechism and Bible study.", href: "/catechism" },
+  { title: "Follow", text: "Live the Gospel by serving in a parish ministry.", href: "/ministries" },
+  { title: "Adore", text: "Meet him in the Mass and in Eucharistic Adoration.", href: "#mass-times" },
+];
 
 export default function WelcomeSection() {
   return (
-    <section className="bg-white section-padding">
-      <div className="max-w-7xl mx-auto px-5 md:px-10">
-        <div className="flex flex-col lg:flex-row items-center gap-14 lg:gap-20">
-          
-          {/* Premium rounded rectangle image */}
-          <motion.div
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            className="w-full max-w-[480px] shrink-0"
-          >
-            <div className="relative aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl shadow-blue-900/10">
-              <Image
-                src="/altar.png"
-                alt="Altar of the church"
-                fill
-                className="object-cover"
-                loading="lazy"
-                sizes="(max-width: 1024px) 100vw, 480px"
-              />
-              {/* Subtle gold accent line */}
-              <div className="absolute bottom-6 left-6 right-6 h-0.5 bg-gold-500/40 rounded-full" />
-            </div>
-          </motion.div>
+    <section className="bg-white py-10 lg:py-14">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:px-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+        {/* Altar photo in an arched frame */}
+        <div className="mx-auto w-full max-w-sm rounded-b-2xl rounded-t-[12rem] border-2 border-gold-500 p-2 shadow-xl">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-b-xl rounded-t-[12rem]">
+            <Image
+              src="/altar.png"
+              alt="The altar of St. Mary Catholic Church"
+              fill
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
 
-          {/* Mission Statement */}
-          <motion.div
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            className="flex-1 text-center lg:text-left space-y-6"
-          >
-            {/* Small decorative cross */}
-            <div className="flex justify-center lg:justify-start">
-              <svg
-                width="20"
-                height="28"
-                viewBox="0 0 20 28"
-                fill="none"
-                className="text-gold-500"
-              >
-                <path
-                  d="M10 0V10M10 18V28M0 14H20"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
+        <div className="text-center lg:text-left">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold-600">
+            Our parish
+          </p>
+          <h2 className="mt-3 text-4xl font-bold text-blue-900 lg:text-5xl">
+            Seeking to <em className="text-gold-600">know</em>,{" "}
+            <em className="text-gold-600">follow</em>, and{" "}
+            <em className="text-gold-600">adore</em> Jesus Christ
+          </h2>
+          <p className="mt-5 leading-relaxed text-gray-600 lg:text-lg">
+            Through the Sacraments, Bible studies, and fellowship, we strive to
+            provide the community with the eternal truth of our Catholic faith.
+          </p>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-blue-900 tracking-tight leading-tight">
-              Seeking to{" "}
-              <span className="text-orange-600">know</span>
-              ,{" "}
-              <span className="text-orange-600">follow</span>
-              , and{" "}
-              <span className="text-orange-600">adore</span>
-              <br />
-              Jesus Christ
-            </h2>
-
-            {/* Gold divider */}
-            <div className="w-16 h-0.5 bg-gold-500 rounded-full mx-auto lg:mx-0" />
-
-            <p className="text-gray-600 font-medium text-base md:text-lg max-w-xl leading-relaxed">
-              Through the Sacraments, Bible studies, and fellowship, we strive
-              to provide the community with the eternal truth of our Catholic
-              faith.
-            </p>
-          </motion.div>
+          <div className="mt-8 grid gap-6 border-t border-gold-500/40 pt-6 sm:grid-cols-3">
+            {pillars.map((p) => (
+              <Link key={p.title} href={p.href} className="group">
+                <h3 className="text-2xl font-bold text-blue-900">{p.title}</h3>
+                <p className="mt-2 text-sm text-gray-600">{p.text}</p>
+                <span className="mt-2 inline-block text-sm font-bold text-gold-600 group-hover:underline">
+                  Learn more →
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

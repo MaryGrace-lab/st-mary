@@ -1,17 +1,19 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
+const playfair = localFont({
+  src: "../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2",
   variable: "--font-heading",
+  weight: "400 900",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
   variable: "--font-body",
+  weight: "100 900",
   display: "swap",
 });
 
@@ -59,7 +61,7 @@ export const metadata: Metadata = {
     title: "St. Mary Catholic Church – Obe Quarter, Benin City",
     description:
       "A parish of the Catholic Archdiocese of Benin City. Join us for Mass, sacraments, and community.",
-    images: ["/og-image.png"],
+    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,

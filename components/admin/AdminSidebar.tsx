@@ -11,12 +11,14 @@ import {
   HandCoins,
   LogOut,
   X,
+  Newspaper,
 } from "lucide-react";
 import { signOut } from "next-auth/react";
 import ConfirmDialog from "@/components/admin/ConfirmDialog";
 
 const links = [
   { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/news", label: "Parish News", icon: Newspaper },
   { href: "/admin/homilies", label: "Homilies", icon: Video },
   { href: "/admin/readings", label: "Readings", icon: BookOpen },
   { href: "/admin/mass-bookings", label: "Mass Bookings", icon: BookOpenCheck },

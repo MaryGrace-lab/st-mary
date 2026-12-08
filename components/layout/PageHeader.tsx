@@ -48,7 +48,7 @@ export default function PageHeader() {
               { label: "About Us", href: "/about" },
               { label: "Catechism", href: "/catechism" },
               { label: "Ministries", href: "/ministries" },
-              { label: "Daily Homilies", href: "/#daily-homily" },
+              { label: "Daily Homilies", href: "/daily-homily" },
               { label: "Mass Booking", href: "/mass-booking" },
               { label: "Give", href: "/give" },
               { label: "Contact", href: "/contact" },

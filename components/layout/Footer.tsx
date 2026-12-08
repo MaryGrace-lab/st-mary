@@ -70,7 +70,7 @@ export default function Footer() {
                 <span>Obe Quarter, Sapele Road, Benin City, Edo State, Nigeria</span>
               </li>
               <li>
-                <a href="tel:+2340000000000" className="flex items-center gap-3 hover:text-gold-500 transition-colors">
+                <a href="tel:+2348053001379" className="flex items-center gap-3 hover:text-gold-500 transition-colors">
                   <Phone className="w-4 h-4 text-gold-500 shrink-0" />
                   +234 805 300 1379
                 </a>

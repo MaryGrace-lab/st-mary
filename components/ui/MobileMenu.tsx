@@ -21,7 +21,7 @@ const navLinks = [
   { href: "/about", label: "About Us" },
   { href: "/catechism", label: "Catechism" },
   { href: "/ministries", label: "Ministries" },
-  { href: "/#daily-homily", label: "Daily Homilies" },
+  { href: "/homilies", label: "Daily Homilies" },
   { href: "/mass-booking", label: "Mass Booking" },
   { href: "/give", label: "Give" },
   { href: "/contact", label: "Contact" },

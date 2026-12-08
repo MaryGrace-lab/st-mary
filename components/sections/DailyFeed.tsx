@@ -110,8 +110,13 @@ export default function DailyFeed({
   const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 
   return (
-    <section className="bg-gray-50 section-padding">
+    <section className="bg-gray-900 py-10 lg:py-14">
       <div className="max-w-7xl mx-auto px-5 md:px-10">
+        <div className="mb-10 text-center">
+          <h2 className="text-3xl font-bold text-white lg:text-4xl">Today at St. Mary</h2>
+          <div className="gold-divider mt-3" />
+        </div>
+
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -124,8 +129,9 @@ export default function DailyFeed({
             // MANUAL READING CARD (Takes Precedence)
             <motion.div
               variants={fadeInUp}
-              className="card-premium overflow-hidden flex flex-col"
+              className="relative rounded-lg border border-gold-500 bg-[#fdf9ee] shadow-2xl outline outline-1 outline-offset-4 outline-gold-500/60 flex flex-col"
             >
+              <span aria-hidden="true" className="absolute -top-1 right-8 h-16 w-7 bg-red-800 [clip-path:polygon(0_0,100%_0,100%_100%,50%_78%,0_100%)]" />
               <div className="p-6 md:p-8 flex-1 flex flex-col">
                 {/* Header */}
                 <div className="flex items-center gap-2 text-blue-900 mb-4">
@@ -157,9 +163,9 @@ export default function DailyFeed({
                   </p>
 
                   {/* Highlighted Quote Block */}
-                  <div className="bg-blue-50/60 rounded-xl p-4 mb-4 border-l-4 border-blue-200 flex-1">
-                    <p className="text-gray-700 text-sm italic leading-relaxed line-clamp-4">
-                      “{readingData.firstReadingExcerpt}”
+                  <div className="mb-4 flex-1 border-y border-gold-500/40 py-4">
+                    <p className="text-gray-700 text-base leading-relaxed line-clamp-5 first-letter:float-left first-letter:mr-2 first-letter:text-5xl first-letter:font-bold first-letter:leading-none first-letter:text-red-800">
+                      {readingData.firstReadingExcerpt}
                     </p>
                   </div>
 
@@ -224,10 +230,10 @@ export default function DailyFeed({
           {/* ── Today's Homily Card ── */}
           <motion.div
             variants={fadeInUp}
-            className="card-premium overflow-hidden flex flex-col"
+            className="relative rounded-lg border border-gold-500 bg-[#fdf9ee] shadow-2xl outline outline-1 outline-offset-4 outline-gold-500/60 flex flex-col p-3"
             id="daily-homily"
           >
-            <div className="relative aspect-video w-full">
+            <div className="relative aspect-video w-full overflow-hidden rounded border border-gold-500">
               {homilyData ? (
                 <Link
                   href={`https://youtube.com/watch?v=${homilyData.youtubeId}`}
@@ -243,7 +249,7 @@ export default function DailyFeed({
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="absolute bottom-3 left-3">
                     <div className="w-14 h-14 rounded-full bg-blue-900/80 flex items-center justify-center group-hover:bg-blue-900 group-hover:scale-110 transition-all shadow-lg">
                       <Play className="w-6 h-6 text-white ml-0.5" fill="white" />
                     </div>
@@ -260,7 +266,7 @@ export default function DailyFeed({
               <div className="flex items-center gap-2 text-blue-900 mb-4">
                 <Play className="w-5 h-5 text-gold-500" fill="currentColor" />
                 <span className="text-xs font-bold uppercase tracking-widest">
-                  Today&apos;s Homily
+                  Latest Homily
                 </span>
               </div>
 

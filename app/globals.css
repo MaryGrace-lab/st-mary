@@ -22,8 +22,9 @@ h1, h2, h3, h4 {
 }
 
 /* Premium section spacing */
-.section-padding {
-  @apply py-24 md:py-32;
+.section-padding { padding-block: 3rem; }
+@media (min-width: 1024px) {
+  .section-padding { padding-block: 4rem; }
 }
 
 /* Soft card shadow (lift on hover) */
@@ -172,4 +173,11 @@ button:active,
 a:active {
   transform: scale(0.97);
   transition: transform 0.1s ease;
+}
+
+/* Scale the whole site in proportion on large screens */
+@media (min-width: 1536px) {
+  html {
+    font-size: calc(100vw / 96);
+  }
 }

@@ -1,179 +1,83 @@
-// components/sections/SacramentTimesSection.tsx
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { fadeInUp, staggerContainer } from "@/lib/animations";
-import { Clock, MapPin, Church } from "lucide-react";
+
+const cards = [
+  {
+    title: "Mass",
+    image: "/holy-mass.jpeg",
+    rows: [
+      ["Sunday · All Saints", "6:00am"],
+      ["Sunday · St. Mary", "8:00am"],
+      ["Sunday · St. Joseph", "11:00am"],
+      ["Mon – Sat · St. Mary", "6:30am"],
+    ],
+  },
+  {
+    title: "Adoration",
+    image: "/adoration.jpg",
+    rows: [
+      ["Monday – Thursday", "6:00am"],
+      ["Friday", "5:00pm"],
+      ["Saturday", "6:00am"],
+    ],
+    note: "Spend quiet time before the Blessed Sacrament.",
+  },
+  {
+    title: "Confession",
+    image: "/confession.jpg",
+    rows: [["Monday – Saturday", "After weekday Masses"]],
+    note: "Also available by appointment. Contact the parish office.",
+  },
+];
 
 export default function SacramentTimesSection() {
   return (
-    <section id="mass-times" className="bg-white section-padding">
-      <div className="max-w-7xl mx-auto px-5 md:px-10">
-        {/* Section heading */}
-        <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-blue-900 tracking-tight">
-            Sacrament Times
-          </h2>
-          <div className="gold-divider mt-4" />
-        </motion.div>
+    <section id="mass-times" className="scroll-mt-4 bg-white py-10 lg:py-14">
+      <div className="mx-auto max-w-6xl px-5 md:px-10">
+        <h2 className="text-center text-3xl font-bold text-blue-900 lg:text-4xl">
+          Sacrament Times
+        </h2>
+        <div className="gold-divider mt-3" />
 
-        {/* Cards grid */}
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10"
-        >
-          {/* ── Mass Schedule ── */}
-          <motion.div
-            variants={fadeInUp}
-            className="card-premium overflow-hidden flex flex-col group"
-          >
-            {/* Image */}
-            <div className="relative h-56 overflow-hidden">
-              <Image
-                src="/holy-mass.jpeg"
-                alt="Holy Mass"
-                fill
-                className="object-cover transition duration-700 group-hover:scale-105"
-                loading="lazy"
-                sizes="(max-width: 768px) 100vw, 33vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/40 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4">
-                <div className="flex items-center gap-2 text-white">
-                  <Church className="w-5 h-5 text-gold-500" />
-                  <h3 className="text-xl font-black tracking-tight">Mass Schedule</h3>
+        <div className="mt-8 grid gap-8 lg:grid-cols-3">
+          {cards.map((card) => (
+            // Gold outer frame of the arch
+            <article
+              key={card.title}
+              className="mx-auto flex w-full max-w-sm flex-col rounded-b-2xl rounded-t-[12rem] border-2 border-gold-500 p-2 shadow-xl transition-transform duration-300 hover:-translate-y-1"
+            >
+              <div className="flex flex-1 flex-col overflow-hidden rounded-b-xl rounded-t-[12rem] bg-gray-900">
+                <div className="relative h-56 shrink-0">
+                  <Image
+                    src={card.image}
+                    alt={card.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-gray-900 to-transparent" />
+                </div>
+
+                <div className="flex flex-1 flex-col px-6 pb-7 pt-2 text-center">
+                  <h3 className="text-2xl font-bold text-white">{card.title}</h3>
+                  <span className="mx-auto mt-3 block h-px w-12 bg-gold-500" />
+
+                  <dl className="mt-3 divide-y divide-white/15 text-sm">
+                    {card.rows.map(([label, time]) => (
+                      <div key={label} className="flex items-center justify-between gap-3 py-2.5 text-left">
+                        <dt className="text-white/85">{label}</dt>
+                        <dd className="text-right font-bold text-gold-400">{time}</dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  {card.note && (
+                    <p className="mt-auto pt-4 text-sm italic text-white/75">{card.note}</p>
+                  )}
                 </div>
               </div>
-            </div>
-
-            {/* Content */}
-            <div className="p-6 flex-1">
-              <div className="mb-4">
-                <p className="text-sm font-bold text-blue-900 mb-2">Sunday</p>
-                <div className="space-y-2 text-sm text-gray-700">
-                  <p className="flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-red-500 shrink-0" />
-                    <strong className="text-red-500">All Saints:</strong>
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                      6:00am
-                    </span>
-                  </p>
-                  <p className="flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-red-500 shrink-0" />
-                    <strong className="text-red-500">St. Mary:</strong>
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                      8:00am
-                    </span>
-                  </p>
-                  <p className="flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-red-500 shrink-0" />
-                    <strong className="text-red-500">St. Joseph:</strong>
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                      11:00am
-                    </span>
-                  </p>
-                </div>
-              </div>
-
-              <div>
-                <p className="text-sm font-bold text-blue-900 mb-2">Monday – Saturday</p>
-                <p className="text-sm text-gray-700 flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                  6:30am at St. Mary
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* ── Adoration Schedule ── */}
-          <motion.div
-            variants={fadeInUp}
-            className="card-premium overflow-hidden flex flex-col group"
-          >
-            <div className="relative h-56 overflow-hidden">
-              <Image
-                src="/adoration.jpg"
-                alt="Eucharistic Adoration"
-                fill
-                className="object-cover transition duration-700 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 33vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/40 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4">
-                <div className="flex items-center gap-2 text-white">
-                  <Church className="w-5 h-5 text-gold-500" />
-                  <h3 className="text-xl font-black tracking-tight">Adoration Schedule</h3>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-6 flex-1">
-              <div className="space-y-2 text-sm text-gray-700 font-medium">
-                <p className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                  <strong className="text-blue-900">Monday-Thursday:</strong> 6:00am
-                </p>
-                <p className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                  <strong className="text-blue-900">Friday:</strong> 5:00pm
-                </p>
-                <p className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                  <strong className="text-blue-900">Saturday:</strong> 6:00am
-                </p>
-                <p className="text-xs text-gray-400 mt-2">
-                  Spend quiet time before the Blessed Sacrament.
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* ── Confession Schedule ── */}
-          <motion.div
-            variants={fadeInUp}
-            className="card-premium overflow-hidden flex flex-col group"
-          >
-            <div className="relative h-56 overflow-hidden">
-              <Image
-                src="/confession.jpg"
-                alt="Confession"
-                fill
-                className="object-cover transition duration-700 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 33vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/40 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4">
-                <div className="flex items-center gap-2 text-white">
-                  <Church className="w-5 h-5 text-gold-500" />
-                  <h3 className="text-xl font-black tracking-tight">Confession Schedule</h3>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-6 flex-1">
-              <div className="space-y-2 text-sm text-gray-700 font-medium">
-                <p className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                  <strong className="text-blue-900">Monday-Saturday:</strong> After Weekday Masses
-                </p>
-                <p className="text-xs text-gray-400 mt-2">
-                  Also available by appointment. Contact the parish office.
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -6,7 +6,9 @@ import WelcomeSection from "@/components/sections/WelcomeSection";
 import DailyFeed from "@/components/sections/DailyFeed";
 import SacramentTimesSection from "@/components/sections/SacramentTimesSection";
 import PriestMessageSection from "@/components/sections/PriestMessageSection";
-
+import ParishNewsSection from "@/components/sections/ParishNewsSection";
+import ChurchNewsSection from "@/components/sections/ChurchNewsSection";
+import VisitSection from "@/components/sections/VisitSection";
 interface HomePageProps {
   homilyData: { title: string; description: string; youtubeId: string } | null;
   readingData: {
@@ -23,13 +25,13 @@ export default function HomePage({ homilyData, readingData, setIsMobileMenuOpen 
   return (
     <main id="main-content" className="relative min-h-screen overflow-hidden">
       <HeroSection onOpenMobileMenu={() => setIsMobileMenuOpen(true)} />
-      <WelcomeSection />
-      <SectionSeparator />
-      <DailyFeed readingData={readingData} homilyData={homilyData} />
-      <SectionSeparator />
       <SacramentTimesSection />
-      <SectionSeparator />
+      <DailyFeed readingData={readingData} homilyData={homilyData} />
+      <ParishNewsSection />
+      <WelcomeSection />
       <PriestMessageSection />
+      <ChurchNewsSection />
+      <VisitSection />
       <ScrollToTop />
     </main>
   );

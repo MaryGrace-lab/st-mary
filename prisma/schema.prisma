@@ -107,3 +107,14 @@ model RateLimit {
 
   @@index([ip, endpoint, timestamp])
 }
+
+model ParishNews {
+  id        String   @id @default(uuid())
+  title     String
+  summary   String
+  date      DateTime @default(now())
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([position])
+}

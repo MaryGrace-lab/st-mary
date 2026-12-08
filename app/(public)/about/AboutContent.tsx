@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import ClergySection from "@/components/sections/ClergySection";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -370,6 +371,7 @@ export default function AboutContent() {
         </div>
       </section>
 
+      <ClergySection />
       {/* ── PARISH BY THE NUMBERS ── */}
       <section className="bg-[#FCFBF8] py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-5 md:px-10">

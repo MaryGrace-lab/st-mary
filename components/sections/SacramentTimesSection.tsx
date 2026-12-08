@@ -5,10 +5,11 @@ const cards = [
     title: "Mass",
     image: "/holy-mass.jpeg",
     rows: [
-      ["Sunday · All Saints", "6:00am"],
+      ["Sunday · All Saints", "6:30am"],
       ["Sunday · St. Mary", "8:00am"],
       ["Sunday · St. Joseph", "11:00am"],
       ["Mon – Sat · St. Mary", "6:30am"],
+      ["Wednesday · All Saints", "6:30am"],
     ],
   },
   {
@@ -16,7 +17,7 @@ const cards = [
     image: "/adoration.jpg",
     rows: [
       ["Monday – Thursday", "6:00am"],
-      ["Friday", "5:00pm"],
+      ["Friday", "6:00pm"],
       ["Saturday", "6:00am"],
     ],
     note: "Spend quiet time before the Blessed Sacrament.",

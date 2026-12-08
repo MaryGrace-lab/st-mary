@@ -36,11 +36,11 @@ export default function ChurchNewsSection() {
         </div>
 
         <aside className="border-t-2 border-gold-500 pt-5">
-          <h2 className="text-2xl font-bold text-gray-900">From the Archdiocese</h2>
+          <h2 className="text-2xl font-bold text-gray-900">From the Catholic Archdiocese of Benin City</h2>
           <p className="mt-3 text-gray-600">News and updates from Veritas Communication Benin.</p>
-          <a href="https://www.facebook.com/veritasbenin/" target="_blank" rel="noopener noreferrer"
+          <a href="https://www.facebook.com/VeritasCommunicationBenin/" target="_blank" rel="noopener noreferrer"
              className="mt-5 inline-block rounded-full border border-gray-900 px-6 py-3 text-sm font-bold text-gray-900 hover:bg-gray-900 hover:text-white">
-            Visit Veritas Benin
+            Visit Veritas Communication Benin
           </a>
         </aside>
       </div>

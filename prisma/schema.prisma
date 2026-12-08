@@ -109,12 +109,20 @@ model RateLimit {
 }
 
 model ParishNews {
-  id        String   @id @default(uuid())
+  id        String     @id @default(uuid())
   title     String
   summary   String
-  date      DateTime @default(now())
-  position  Int      @default(0)
-  createdAt DateTime @default(now())
+  date      DateTime   @default(now())
+  position  Int        @default(0)
+  createdAt DateTime   @default(now())
+  imageUrl  String?
+  image     NewsImage?
 
   @@index([position])
+}
+
+model NewsImage {
+  newsId String     @id
+  data   Bytes
+  news   ParishNews @relation(fields: [newsId], references: [id], onDelete: Cascade)
 }

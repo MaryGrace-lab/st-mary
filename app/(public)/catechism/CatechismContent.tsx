@@ -49,7 +49,7 @@ export default function CatechismContent() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search teachings…"
-          className="block w-full pl-12 pr-4 py-3 rounded-xl border border-blue-200 bg-white shadow-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition text-gray-700 placeholder-gray-400"
+          className="block w-full pl-12 pr-4 py-3 rounded-xl border border-blue-200 bg-white shadow-sm focus:border-blue-900 focus:ring-2 focus:ring-blue-200 outline-none transition text-gray-700 placeholder-gray-400"
         />
       </div>
 
@@ -65,7 +65,7 @@ export default function CatechismContent() {
               {activeTopic.title}
             </span>
             <ChevronDown
-              className={`w-5 h-5 text-orange-600 transition-transform ${
+              className={`w-5 h-5 text-gold-600 transition-transform ${
                 mobileOpen ? "rotate-180" : ""
               }`}
             />
@@ -81,7 +81,7 @@ export default function CatechismContent() {
                   }}
                   className={`w-full text-left px-5 py-3 text-sm font-medium transition-colors ${
                     idx === safeIndex
-                      ? "bg-blue-50 text-orange-600"
+                      ? "bg-blue-50 text-blue-900"
                       : "text-gray-700 hover:bg-blue-50/50"
                   }`}
                 >
@@ -113,7 +113,7 @@ export default function CatechismContent() {
                   onClick={() => setActiveIndex(idx)}
                   className={`w-full text-left px-5 py-3 text-sm transition-colors border-l-4 ${
                     idx === safeIndex
-                      ? "border-orange-600 bg-blue-50 text-orange-700 font-semibold"
+                      ? "border-gold-500 bg-blue-50 text-blue-900 font-semibold"
                       : "border-transparent text-gray-700 hover:bg-blue-50/50"
                   }`}
                 >

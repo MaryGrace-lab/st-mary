@@ -40,7 +40,7 @@ export default function HomiliesClient({ homilies }: { homilies: Homily[] }) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search recent homilies..."
-            className="block w-full pl-12 pr-4 py-3 rounded-xl border border-blue-200 bg-white shadow-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition text-gray-700 placeholder-gray-400"
+            className="block w-full pl-12 pr-4 py-3 rounded-xl border border-blue-200 bg-white shadow-sm focus:border-blue-900 focus:ring-2 focus:ring-blue-200 outline-none transition text-gray-700 placeholder-gray-400"
           />
         </div>
 
@@ -64,7 +64,7 @@ export default function HomiliesClient({ homilies }: { homilies: Homily[] }) {
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="mt-4 text-orange-600 font-medium hover:underline"
+                className="mt-4 text-gold-600 font-medium hover:underline"
               >
                 Clear search
               </button>

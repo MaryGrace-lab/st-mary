@@ -51,7 +51,7 @@ export default function ContactForm() {
   return (
     <div className="bg-white rounded-2xl p-6 md:p-8 shadow-lg border border-blue-100">
       <h2 className="text-2xl font-bold text-blue-900 mb-8 flex items-center gap-2">
-        <MessageSquare className="w-6 h-6 text-orange-600" />
+        <MessageSquare className="w-6 h-6 text-gold-600" />
         Send us a message
       </h2>
 
@@ -97,7 +97,7 @@ export default function ContactForm() {
               <input
                 type="text"
                 {...register("name")}
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:border-orange-600 focus:ring-2 focus:ring-orange-200 outline-none transition bg-white"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:border-blue-900 focus:ring-2 focus:ring-blue-200 outline-none transition bg-white"
                 placeholder="Your name"
               />
             </div>
@@ -112,7 +112,7 @@ export default function ContactForm() {
               <input
                 type="email"
                 {...register("email")}
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:border-orange-600 focus:ring-2 focus:ring-orange-200 outline-none transition bg-white"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:border-blue-900 focus:ring-2 focus:ring-blue-200 outline-none transition bg-white"
                 placeholder="you@example.com"
               />
             </div>
@@ -131,7 +131,7 @@ export default function ContactForm() {
               <input
                 type="tel"
                 {...register("phone")}
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:border-orange-600 focus:ring-2 focus:ring-orange-200 outline-none transition bg-white"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:border-blue-900 focus:ring-2 focus:ring-blue-200 outline-none transition bg-white"
                 placeholder="+234 805 300 1379"
               />
             </div>
@@ -145,7 +145,7 @@ export default function ContactForm() {
               <input
                 type="text"
                 {...register("subject")}
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:border-orange-600 focus:ring-2 focus:ring-orange-200 outline-none transition bg-white"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:border-blue-900 focus:ring-2 focus:ring-blue-200 outline-none transition bg-white"
                 placeholder="What is this about?"
               />
             </div>
@@ -163,7 +163,7 @@ export default function ContactForm() {
             <textarea
               rows={5}
               {...register("message")}
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:border-orange-600 focus:ring-2 focus:ring-orange-200 outline-none transition resize-none bg-white"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:border-blue-900 focus:ring-2 focus:ring-blue-200 outline-none transition resize-none bg-white"
               placeholder="Your message..."
             />
           </div>
@@ -176,7 +176,7 @@ export default function ContactForm() {
             type="checkbox"
             id="consent"
             {...register("consent")}
-            className="mt-0.5 h-4 w-4 rounded border-gray-300 text-orange-600 focus:ring-orange-500 cursor-pointer"
+            className="mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-900 focus:ring-blue-500 cursor-pointer"
           />
           <label htmlFor="consent" className="text-sm text-gray-600 cursor-pointer">
             I consent to St. Mary Catholic Church contacting me about my enquiry.{" "}

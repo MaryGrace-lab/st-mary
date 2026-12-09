@@ -2,6 +2,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/lib/site";
 
 const playfair = localFont({
   src: "../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2",
@@ -18,47 +20,27 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://stmaryobe.org"),   // change to your domain
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "St. Mary Catholic Church – Obe Quarter, Benin City",
-    template: "%s | St. Mary Catholic Church",
+    default: "St. Mary Catholic Church, Obe – Benin City | Mass Times & Parish News",
+    template: "%s | St. Mary Catholic Church, Obe",
   },
   description:
-    "St. Mary Catholic Church, Obe Quarter, Sapele Road, Benin City. Join us for Mass, sacraments, ministries, and daily homilies. A parish of the Catholic Archdiocese of Benin City.",
-  keywords: [
-    "St. Mary Catholic Church",
-    "Catholic Church Benin City",
-    "Obe Quarter Catholic Church",
-    "Catholic parish Benin City",
-    "Mass times Benin City",
-    "Edo State Catholic",
-    "Nigeria Catholic",
-    "Daily homilies",
-    "Catechism",
-    "Sacraments",
-  ],
-  alternates: {
-    canonical: "/",
-  },
+    "St. Mary Catholic Church, Obe Quarter, Sapele Road, Benin City. Mass times, sacraments, ministries, daily homilies and parish news. A parish of the Catholic Archdiocese of Benin City.",
+  applicationName: "St. Mary Catholic Church",
+  // NOTE: no canonical here. Each page sets its own, otherwise every page would point to the homepage.
   openGraph: {
     type: "website",
-    url: "https://stmaryobe.org",
     siteName: "St. Mary Catholic Church",
-    title: "St. Mary Catholic Church – Obe Quarter, Benin City",
+    locale: "en_NG",
+    title: "St. Mary Catholic Church, Obe – Benin City",
     description:
       "A parish of the Catholic Archdiocese of Benin City. Join us for Mass, sacraments, and community.",
-    images: [
-      {
-        url: "/og-image.jpg",         // create an image 1200×630 px in public/
-        width: 1200,
-        height: 630,
-        alt: "St. Mary Catholic Church",
-      },
-    ],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "St. Mary Catholic Church, Obe, Benin City" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "St. Mary Catholic Church – Obe Quarter, Benin City",
+    title: "St. Mary Catholic Church, Obe – Benin City",
     description:
       "A parish of the Catholic Archdiocese of Benin City. Join us for Mass, sacraments, and community.",
     images: ["/og-image.jpg"],
@@ -77,16 +59,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1e3a8a",   // blue-900
+  themeColor: "#1e3a8a",
   width: "device-width",
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable} antialiased`}>
       <body className="min-h-screen font-sans bg-white text-gray-900">
@@ -96,6 +74,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <JsonLd />
         {children}
       </body>
     </html>

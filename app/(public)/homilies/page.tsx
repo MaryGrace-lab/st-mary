@@ -3,6 +3,15 @@ import { prisma } from "@/lib/prisma";
 import PageHeader from "@/components/layout/PageHeader";
 import HomiliesClient from "./HomiliesClient";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Daily Homilies",
+  description:
+    "Watch and listen to recent homilies from the parish priest of St. Mary Catholic Church, Obe Quarter, Benin City.",
+  alternates: { canonical: "/homilies" },
+};
+
 export default async function HomiliesPage() {
   // Calculate the date 30 days ago from today
   const thirtyDaysAgo = new Date();
@@ -10,11 +19,7 @@ export default async function HomiliesPage() {
 
   // Fetch only homilies published in the last 30 days
   const homilies = await prisma.homily.findMany({
-    where: {
-      publishedAt: {
-        gte: thirtyDaysAgo,
-      },
-    },
+    where: { publishedAt: { gte: thirtyDaysAgo } },
     orderBy: { publishedAt: "desc" },
   });
 
@@ -31,11 +36,10 @@ export default async function HomiliesPage() {
             Listen to the Word of God through the teachings of our parish
             priest. New homilies are added regularly.
           </p>
-          <div className="mt-6 w-20 h-1 bg-orange-500 mx-auto rounded-full" />
+          <div className="mt-6 w-20 h-1 bg-gold-500 mx-auto rounded-full" />
         </div>
       </section>
 
-      {/* Pass homilies to client component, plus a note */}
       <HomiliesClient homilies={homilies} />
     </>
   );
